@@ -1,0 +1,23 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/app"
+  bin = "tmp/app"
+  full_bin = ""
+  include_ext = ["go", "gohtml"]
+  exclude_dir = ["frontend", "node_modules", "tmp"]
+  delay = 300
+
+[log]
+  time = true
+
+[color]
+  main = "yellow"
+  watcher = "cyan"
+  build = "green"
+  runner = "magenta"
+
+[screen]
+  clear_on_rebuild = true
+

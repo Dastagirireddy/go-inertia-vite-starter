@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inertia Test App</title>
+
+    {{ if .css }}
+      <link rel="stylesheet" href="{{ .css }}">
+    {{ end }}
+  </head>
+  <body>
+    <div id="app" data-page="{{ marshal .page }}"></div>
+
+    {{ if .isDev }}
+      <!-- React Refresh preamble (REQUIRED when not using Vite HTML) -->
+      <script type="module">
+        import RefreshRuntime from "http://localhost:5173/@react-refresh";
+        RefreshRuntime.injectIntoGlobalHook(window);
+        window.$RefreshReg$ = () => {};
+        window.$RefreshSig$ = () => (type) => type;
+        window.__vite_plugin_react_preamble_installed__ = true;
+      </script>
+
+      <!-- Vite HMR client -->
+      <script type="module" src="http://localhost:5173/@vite/client"></script>
+    {{ end }}
+
+    {{ if .js }}
+      <script type="module" src="{{ .js }}"></script>
+    {{ end }}
+  </body>
+</html>
