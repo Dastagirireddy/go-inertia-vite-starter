@@ -3,7 +3,7 @@
 # -------------------------
 APP_NAME := myapp
 FRONTEND_DIR := frontend
-GO_MAIN := main.go
+GO_MAIN := cmd/server/main.go
 AIR := $(shell go env GOPATH)/bin/air
 
 # -------------------------
